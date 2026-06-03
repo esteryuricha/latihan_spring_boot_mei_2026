@@ -6,10 +6,19 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.pbo2.tokoelektronikzeus.model.User;
+import com.pbo2.tokoelektronikzeus.service.AuthService;
+
 import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class AuthController {
+
+    private final AuthService authService;
+
+    public AuthController(AuthService authService) {
+        this.authService = authService;
+    }
 
     @GetMapping("/")
     public String loginPage() {
@@ -23,8 +32,10 @@ public class AuthController {
             HttpSession session,
             Model model) {
 
-        if (username.equals("admin") && password.equals("admin123")) {
-            session.setAttribute("loggedInUser", username);
+        User user = authService.login(username, password);
+
+        if (user != null) {
+            session.setAttribute("loggedInUser", user);
             return "redirect:/dashboard";
         }
 

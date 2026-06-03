@@ -4,6 +4,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import com.pbo2.tokoelektronikzeus.model.User;
+
 import jakarta.servlet.http.HttpSession;
 
 @Controller
@@ -11,13 +13,13 @@ public class DashboardController {
 
     @GetMapping("/dashboard")
     public String dashboard(HttpSession session, Model model) {
-        Object user = session.getAttribute("loggedInUser");
+        User user = (User) session.getAttribute("loggedInUser");
 
         if (user == null) {
             return "redirect:/";
         }
 
-        model.addAttribute("username", user);
+        model.addAttribute("user", user);
         return "dashboard";
     }
 }
